@@ -146,7 +146,8 @@ def _merge_csv(mine_path: str, repo_path: str) -> int:
     # key จะหดเหลือ (strike, cp) ซึ่งเป็นบั๊กเดิมเป๊ะ ๆ
     # ด้วย union แถวที่ขาด ts_utc จะได้ NaN ซึ่งไม่ชนกับใคร → ถูกเก็บไว้เป็นแถวแยก
     # เสียพื้นที่นิดหน่อย ดีกว่าลบข้อมูลของ remote ทิ้ง
-    key = [c for c in ("day", "ts_utc", "strike", "cp") if c in both.columns]
+    # expiry อยู่ใน key ด้วย: ไฟล์ oi/ มีหลาย expiry ใน ts เดียว (ไฟล์ 0DTE มี expiry เดียวต่อวัน จึงไม่เปลี่ยนผล)
+    key = [c for c in ("day", "ts_utc", "expiry", "strike", "cp") if c in both.columns]
     if key:
         both = both.drop_duplicates(subset=key)
     else:
