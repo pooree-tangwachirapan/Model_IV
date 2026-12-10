@@ -103,6 +103,24 @@ jobs:
           python zero_dte_cli.py record --symbols "$SYMBOLS" --strict $FLAG \
             || echo "::warning::บันทึก 0DTE รอบนี้ไม่สำเร็จ — ดู log ข้างบน"
 
+      # OI + volume ปลายวันของทุก expiry ≤45 วัน → zero_dte/<SYM>/oi/<วัน>.csv.gz
+      # รันเฉพาะรอบหลัง 16:10 ET (volume ครบวัน) · ไว้ทำ ΔOI ข้ามวันสำหรับ MAP GEX แบบมีเครื่องหมาย
+      # อยู่ใต้ zero_dte/ จึงไม่ต้องแก้ step commit
+      - name: Record end-of-day OI (all expiries)
+        if: steps.plan.outputs.go == 'yes'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          SYMBOLS: ${{ inputs.symbols || 'QQQ' }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          HM=$(TZ=America/New_York date +%H%M)
+          if [ "$FORCE" != "true" ] && [ "$HM" -lt 1610 ]; then
+            echo "ยังไม่ถึง 16:10 ET ($HM) — ข้าม OI ปลายวัน"; exit 0
+          fi
+          timeout -k 5 60 python zero_dte_cli.py oi --symbols "$SYMBOLS" --strict \
+            || echo "::warning::บันทึก OI ปลายวันไม่สำเร็จ — chain 0DTE ไม่กระทบ"
+
       # ── บริบทของ snapshot: VIX · VIX1D · VIX9D · VVIX (zero_dte_ctx.py) ──────────
       # step แยกโดยตั้งใจ — chain เขียนลงดิสก์เสร็จตั้งแต่ step ก่อนแล้ว step นี้จะพัง ค้าง
       # หรือดึงไม่ได้ ก็ไม่แตะ chain: ไม่เขียนอะไรเพิ่ม + warning แล้วไป commit ตามปกติ
