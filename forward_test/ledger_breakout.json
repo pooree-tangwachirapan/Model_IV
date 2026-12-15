@@ -277,14 +277,14 @@
   "qty": 100,
   "risk_usd": 622.0,
   "spot_at_signal": 646.96,
-  "status": "open",
+  "status": "timeout",
   "filled_at": "2026-12-10T15:40:00+00:00",
   "fill_price": 644.05,
-  "closed_date": null,
-  "closed_at": null,
-  "exit": null,
-  "realized_r": null,
-  "pnl_usd": null,
+  "closed_date": "2026-12-15",
+  "closed_at": "2026-12-15T15:35:00+00:00",
+  "exit": 631.94,
+  "realized_r": 1.326,
+  "pnl_usd": 1211.0,
   "note": ""
  }
 ]
