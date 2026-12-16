@@ -310,5 +310,29 @@
   "realized_r": null,
   "pnl_usd": null,
   "note": ""
+ },
+ {
+  "id": "QQQ-20261216-192323",
+  "system": "breakout",
+  "symbol": "QQQ",
+  "date": "2026-12-16",
+  "opened": "2026-12-16T19:23:23+00:00",
+  "side": "SHORT",
+  "entry": 639.09,
+  "invalidation": 642.05,
+  "target": 619.48,
+  "plan_r": 6.620825,
+  "qty": 100,
+  "risk_usd": 296.0,
+  "spot_at_signal": 639.09,
+  "status": "open",
+  "filled_at": null,
+  "fill_price": null,
+  "closed_date": null,
+  "closed_at": null,
+  "exit": null,
+  "realized_r": null,
+  "pnl_usd": null,
+  "note": ""
  }
 ]
